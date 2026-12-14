@@ -1,52 +1,108 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Airport: 
-      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/Airport/model.yaml#/Airport"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Aeronautics/Airport/swagger.yaml
 info:
-  description:  |
-    A description of a generic airport
   title: Airport
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Airport
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/Airport/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/Airport/examples/example-normalized.jsonld"
+  description: A description of a generic airport
+  version: 0.0.1
+externalDocs:
+  description: Airport data model
+  url: https://github.com/smart-data-models/dataModel.Aeronautics/tree/master/Airport
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAirportEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Airport
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Airport'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aeronautics/Airport/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Airline:airport-BMA
+                    type: Airport
+                    address:
+                      addressCountry: SE
+                      addressLocality: Stockholm
+                    alternateName: Stockholm Airport
+                    codeIATA: BMA
+                    codeICAO: ESSB
+                    location:
+                      type: Point
+                      coordinates:
+                      - 59.354444
+                      - 17.939722
+                      - 14
+                    name: Bromma Stockholm Airport
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aeronautics/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aeronautics/Airport/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Airline:airport-BMA
+                    type: Airport
+                    address:
+                      type: Property
+                      value:
+                        addressCountry: SE
+                        addressLocality: Stockholm
+                        type: PostalAddress
+                    alternateName:
+                      type: Property
+                      value: Stockholm Airport
+                    codeIATA:
+                      type: Property
+                      value: BMA
+                    codeICAO:
+                      type: Property
+                      value: ESSB
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 59.354444
+                        - 17.939722
+                        - 14
+                    name:
+                      type: Property
+                      value: Bromma Stockholm Airport
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aeronautics/master/context.jsonld
+components:
+  schemas:
+    Airport:
+      $ref: https://smart-data-models.github.io/dataModel.Aeronautics/Airport/model.yaml#/Airport

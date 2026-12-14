@@ -1,52 +1,91 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    FlightNotification: 
-      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/FlightNotification/model.yaml#/FlightNotification"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Aeronautics/FlightNotification/swagger.yaml
 info:
-  description:  |
-    A description of a generic flight notification
   title: FlightNotification
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - FlightNotification
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/FlightNotification/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/FlightNotification/examples/example-normalized.jsonld"
+  description: A description of a generic flight notification
+  version: 0.0.1
+externalDocs:
+  description: FlightNotification data model
+  url: https://github.com/smart-data-models/dataModel.Aeronautics/tree/master/FlightNotification
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFlightNotificationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - FlightNotification
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/FlightNotification'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aeronautics/FlightNotification/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FlightNotification:3732:2020-12-09T19:01:35.865Z
+                    type: FlightNotification
+                    belongsToFlight: urn:ngsi-ld:Flight:flight-3732
+                    dataProvider: Employee 001
+                    dateIssued: '2020-12-09T19:01:35.865Z'
+                    description: Delay of five minutes
+                    state: active
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aeronautics/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aeronautics/FlightNotification/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FlightNotification:3732:2020-12-09T19:01:35.865Z
+                    type: FlightNotification
+                    belongsToFlight:
+                      type: Relationship
+                      value: urn:ngsi-ld:Flight:flight-3732
+                    dataProvider:
+                      type: Property
+                      value: Employee 001
+                    dateIssued:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-12-09T19:01:35.865Z'
+                    description:
+                      type: Property
+                      value: Delay of five minutes
+                    state:
+                      type: Property
+                      value: active
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aeronautics/master/context.jsonld
+components:
+  schemas:
+    FlightNotification:
+      $ref: https://smart-data-models.github.io/dataModel.Aeronautics/FlightNotification/model.yaml#/FlightNotification

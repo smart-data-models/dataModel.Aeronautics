@@ -1,52 +1,149 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Flight: 
-      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/Flight/model.yaml#/Flight"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Aeronautics/Flight/swagger.yaml
 info:
-  description:  |
-    A description of a generic flight
   title: Flight
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Flight
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/Flight/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/Flight/examples/example-normalized.jsonld"
+  description: A description of a generic flight
+  version: 0.0.1
+externalDocs:
+  description: Flight data model
+  url: https://github.com/smart-data-models/dataModel.Aeronautics/tree/master/Flight
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFlightEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Flight
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Flight'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aeronautics/Flight/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Flight:flight-3732
+                    type: Flight
+                    arrivesToAirport: urn:ngsi-ld:Airline:airport-MAD
+                    belongsToAirline: urn:ngsi-ld:Airline:airline-SN
+                    dateArrival: '2018-12-01T12:40:01.00Z'
+                    dateDeparture: '2018-12-01T10:40:01.00Z'
+                    dateSIBT: '2018-12-01T12:40:01.00Z'
+                    dateSLDT: '2018-12-01T12:35:01.00Z'
+                    dateSOBT: '2018-12-01T10:40:01.00Z'
+                    dateSTOT: '2018-12-01T10:45:01.00Z'
+                    departsFromAirport: urn:ngsi-ld:Airline:airport-BMA
+                    flightNumber: '3732'
+                    flightNumberIATA: SN3732
+                    flightNumberICAO: BEL3732
+                    flightType: G
+                    hasAircraft: urn:ngsi-ld:Aircraft:aircraft-ABCDE
+                    hasAircraftModel: urn:ngsi-ld:AircraftModel:aircraftModel-AirbusA310-200
+                    passengerCount: 25
+                    state: active
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aeronautics/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aeronautics/Flight/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Flight:flight-3732
+                    type: Flight
+                    arrivesToAirport:
+                      type: Relationship
+                      object: urn:ngsi-ld:Airline:airport-MAD
+                    belongsToAirline:
+                      type: Relationship
+                      object: urn:ngsi-ld:Airline:airline-SN
+                    dateArrival:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-12-01T12:40:01.00Z'
+                    dateDeparture:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-12-01T10:40:01.00Z'
+                    dateSIBT:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-12-01T12:40:01.00Z'
+                    dateSLDT:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-12-01T12:35:01.00Z'
+                    dateSOBT:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-12-01T10:40:01.00Z'
+                    dateSTOT:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-12-01T10:45:01.00Z'
+                    departsFromAirport:
+                      type: Relationship
+                      object: urn:ngsi-ld:Airline:airport-BMA
+                    flightNumber:
+                      type: Property
+                      value: '3732'
+                    flightNumberIATA:
+                      type: Property
+                      value: SN3732
+                    flightNumberICAO:
+                      type: Property
+                      value: BEL3732
+                    flightType:
+                      type: Property
+                      value: G
+                    hasAircraft:
+                      type: Relationship
+                      object: urn:ngsi-ld:Aircraft:aircraft-ABCDE
+                    hasAircraftModel:
+                      type: Relationship
+                      object: urn:ngsi-ld:AircraftModel:aircraftModel-AirbusA310-200
+                    passengerCount:
+                      type: Property
+                      value: 25
+                    state:
+                      type: Property
+                      value: active
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aeronautics/master/context.jsonld
+components:
+  schemas:
+    Flight:
+      $ref: https://smart-data-models.github.io/dataModel.Aeronautics/Flight/model.yaml#/Flight

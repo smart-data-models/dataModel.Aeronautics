@@ -1,52 +1,117 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AircraftModel: 
-      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/AircraftModel/model.yaml#/AircraftModel"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Aeronautics/AircraftModel/swagger.yaml
 info:
-  description:  |
-    A description of a generic aircraft model
   title: AircraftModel
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AircraftModel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/AircraftModel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aeronautics/AircraftModel/examples/example-normalized.jsonld"
+  description: A description of a generic aircraft model
+  version: 0.0.1
+externalDocs:
+  description: AircraftModel data model
+  url: https://github.com/smart-data-models/dataModel.Aeronautics/tree/master/AircraftModel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAircraftModelEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AircraftModel
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AircraftModel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aeronautics/AircraftModel/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AircraftModel:aircraftModel-AirbusA310-200
+                    type: AircraftModel
+                    capacity: 150
+                    ceiling: 12527
+                    codeIATA: '312'
+                    codeICAO: A310
+                    height: 15.8
+                    length: 46.66
+                    maximumAllowedFuel: 47940
+                    maximumAllowedSpeed: 850
+                    mtow: 144000
+                    name: Airbus A310-200
+                    numberOfEngines: 4
+                    wingSpan: 43.9
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aeronautics/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aeronautics/AircraftModel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AircraftModel:aircraftModel-AirbusA310-200
+                    type: AircraftModel
+                    capacity:
+                      type: Property
+                      value: 150
+                    ceiling:
+                      type: Property
+                      value: 12527
+                    codeIATA:
+                      type: Property
+                      value: '312'
+                    codeICAO:
+                      type: Property
+                      value: A310
+                    height:
+                      type: Property
+                      value: 15.8
+                    length:
+                      type: Property
+                      value: 46.66
+                    maximumAllowedFuel:
+                      type: Property
+                      value: 47940
+                    maximumAllowedSpeed:
+                      type: Property
+                      value: 850
+                    mtow:
+                      type: Property
+                      value: 144000
+                    name:
+                      type: Property
+                      value: Airbus A310-200
+                    numberOfEngines:
+                      type: Property
+                      value: 4
+                    wingSpan:
+                      type: Property
+                      value: 43.9
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aeronautics/master/context.jsonld
+components:
+  schemas:
+    AircraftModel:
+      $ref: https://smart-data-models.github.io/dataModel.Aeronautics/AircraftModel/model.yaml#/AircraftModel
